@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepoBuilder - Editor Markdown</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">
+            <h1>🏗️ RepoBuilder</h1>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="btn-icon">🌙 Tema escuro</button>
+            <button id="btnCopy" class="btn-primary">📋 Copiar Markdown</button>
+            <button id="btnExport" class="btn-primary">💾 Baixar README.md</button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <section class="sidebar-card">
+                <h2>🛟 Git de sobrevivência</h2>
+                <details>
+                    <summary><code>git status</code></summary>
+                    <p>Verifica o estado dos seus arquivos (modificados, adicionados, etc).</p>
+                </details>
+                <details>
+                    <summary><code>git add .</code></summary>
+                    <p>Prepara todos os arquivos modificados para o próximo commit.</p>
+                </details>
+                <details>
+                    <summary><code>git commit -m "..."</code></summary>
+                    <p>Salva as alterações com uma mensagem descritiva.</p>
+                </details>
+                <details>
+                    <summary><code>git push</code></summary>
+                    <p>Envia seus commits locais para o repositório remoto no GitHub.</p>
+                </details>
+                <details>
+                    <summary><code>git pull</code></summary>
+                    <p>Puxa as atualizações do repositório remoto para a sua máquina.</p>
+                </details>
+            </section>
+
+            <section class="sidebar-card">
+                <h2>🏆 Conquistas do GitHub</h2>
+                <ul class="achievements-list">
+                    <li><strong>🦈 Pull Shark:</strong> Abra 2 Pull Requests.</li>
+                    <li><strong>🚀 YOLO:</strong> Faça merge de um PR sem review.</li>
+                    <li><strong>🌟 Starstruck:</strong> Crie um repositório que receba 16 estrelas.</li>
+                    <li><strong>⚡ Quickdraw:</strong> Feche uma issue/PR em menos de 5 minutos.</li>
+                </ul>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            <div class="toolbar">
+                <div class="template-selector">
+                    <label for="templates">Templates:</label>
+                    <select id="templates">
+                        <option value="">-- Escolha um template --</option>
+                        <option value="padrao">Projeto padrão</option>
+                        <option value="api">API / Backend</option>
+                        <option value="dados">Análise de dados</option>
+                        <option value="perfil">Perfil do GitHub</option>
+                    </select>
+                </div>
+                
+                <div class="cheatsheet-buttons">
+                    <span class="toolbar-divider">|</span>
+                    <button class="btn-tool" onclick="injetarMarkdown('**', '**')" title="Negrito"><b>B</b></button>
+                    <button class="btn-tool" onclick="injetarMarkdown('_', '_')" title="Itálico"><i>I</i></button>
+                    <button class="btn-tool" onclick="injetarMarkdown('# ', '')" title="Título 1">H1</button>
+                    <button class="btn-tool" onclick="injetarMarkdown('## ', '')" title="Título 2">H2</button>
+                    <button class="btn-tool" onclick="injetarMarkdown('[Texto do Link](', ')')" title="Link">🔗</button>
+                    <button class="btn-tool" onclick="injetarMarkdown('![Texto Alt](', ')')" title="Imagem">🖼️</button>
+                    <button class="btn-tool" onclick="injetarMarkdown('`', '`')" title="Código Inline">&lt;/&gt;</button>
+                    <button class="btn-tool" onclick="injetarMarkdown('```\n', '\n```')" title="Bloco de Código">📄</button>
+                </div>
+            </div>
+
+            <div class="editor-split">
+                <div class="editor-pane">
+                    <textarea id="editor" placeholder="Digite seu Markdown aqui ou escolha um template acima..."></textarea>
+                </div>
+                <div class="preview-pane" id="preview">
+                    <div class="placeholder-text">O preview renderizado aparecerá aqui...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
